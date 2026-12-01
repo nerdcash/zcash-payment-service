@@ -5,7 +5,7 @@
     "build": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@vendure/admin-ui-plugin": "3.8.1",
+    "@vendure/admin-ui-plugin": "3.8.2",
     "@vendure/core": "3.8.2",
     "pg": "8.23.1"
   },
