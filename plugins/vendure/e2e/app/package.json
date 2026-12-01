@@ -6,7 +6,7 @@
   },
   "dependencies": {
     "@vendure/admin-ui-plugin": "3.8.1",
-    "@vendure/core": "3.8.1",
+    "@vendure/core": "3.8.2",
     "pg": "8.23.1"
   },
   "devDependencies": {
