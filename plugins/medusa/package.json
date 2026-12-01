@@ -58,7 +58,7 @@
     "@medusajs/framework": "2.22.2",
     "@medusajs/medusa": "2.22.2",
     "@medusajs/ui": "4.2.9",
-    "@types/node": "26.6.6",
+    "@types/node": "26.6.11",
     "@types/react": "18.3.32",
     "react": "18.3.1",
     "react-dom": "18.3.1",
