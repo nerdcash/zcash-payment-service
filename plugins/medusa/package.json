@@ -54,7 +54,7 @@
   },
   "devDependencies": {
     "@medusajs/admin-sdk": "2.22.2",
-    "@medusajs/cli": "2.22.2",
+    "@medusajs/cli": "2.23.2",
     "@medusajs/framework": "2.22.2",
     "@medusajs/medusa": "2.22.2",
     "@medusajs/ui": "4.2.9",
