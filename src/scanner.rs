@@ -1034,9 +1034,10 @@ fn receiver_fingerprint(bytes: Vec<u8>) -> Vec<u8> {
 #[cfg(test)]
 mod tests {
     use super::{
-        apply_spam_filter, is_retryable_lightwalletd_error, scan_compact_blocks_for_wallet,
-        scan_compact_blocks_for_wallet_in_pool, with_request_timeout, IncomingReceipt,
-        ScannedCompactBlockBatch, MAINNET_SPAM_FILTER_END_HEIGHT, MAINNET_SPAM_FILTER_START_HEIGHT,
+        apply_spam_filter, is_retryable_lightwalletd_error, parse_mempool_transactions,
+        scan_compact_blocks_for_wallet, scan_compact_blocks_for_wallet_in_pool,
+        with_request_timeout, IncomingReceipt, ScannedCompactBlockBatch,
+        MAINNET_SPAM_FILTER_END_HEIGHT, MAINNET_SPAM_FILTER_START_HEIGHT,
         SPAM_FILTER_OUTPUT_THRESHOLD,
     };
     use std::sync::{
@@ -1624,6 +1625,27 @@ mod tests {
 
         let transaction = Transaction::read(&data[..], branch_id).unwrap();
         assert_eq!(transaction.txid().to_string(), NU7_TESTNET_TXID);
+    }
+
+    /// A v6 Ironwood transaction mined on mainnet at height 3,722,532, after NU8
+    /// activation (consensus branch id 0x42E13092).
+    const NU8_MAINNET_TX_HEX: &str = include_str!("testdata/nu8_mainnet_tx.hex");
+    const NU8_MAINNET_TXID: &str =
+        "ed9e573828f2d5ef471c2cb075d76b8f74e504b3ff43bcb3d341ce4794a1392e";
+
+    #[test]
+    fn mempool_parser_accepts_nu8_transactions_at_the_tip() {
+        let transactions = parse_mempool_transactions(
+            &zcash_protocol::consensus::Network::MainNetwork,
+            BlockHeight::from_u32(3_722_531),
+            [RawTransaction {
+                data: hex::decode(NU8_MAINNET_TX_HEX.trim()).unwrap(),
+                height: 0,
+            }],
+        );
+
+        assert_eq!(transactions.len(), 1);
+        assert_eq!(transactions[0].txid().to_string(), NU8_MAINNET_TXID);
     }
 
     #[test]
