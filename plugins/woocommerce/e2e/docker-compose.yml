@@ -4,7 +4,7 @@ name: zcash-woocommerce-e2e
 
 services:
   db:
-    image: mysql:26.10@sha256:9092489f49fb59c4ba6c1425c6a59f71f864f24bf4339a5a26b718adc7a8b343
+    image: mysql:26.10@sha256:fc2e8fbc84d4faa389a761fa6033df1b4a40b21b4dc50b69eb5c2a8b0ac8adc3
     environment:
       MYSQL_DATABASE: wordpress
       MYSQL_USER: wordpress
@@ -17,7 +17,7 @@ services:
       retries: 40
 
   wordpress:
-    image: wordpress:php8.3-apache@sha256:5514072bf6fadd563e98959724880fbc0afb99455a8644e878d373aabf7706d5
+    image: wordpress:php8.3-apache@sha256:02ef7e6591ddaf2d34d17412c4b2119a49097a125739e59ff4cac4c7866e47e8
     depends_on:
       db:
         condition: service_healthy
@@ -38,7 +38,7 @@ services:
       retries: 40
 
   wpcli:
-    image: wordpress:cli-php8.3@sha256:fc50189ac8d3256891d0d964f8d80cf62189eb6262f53c7fd8bfc40debd71029
+    image: wordpress:cli-php8.3@sha256:50ab25a2d8495c847057edad73787e26b8246c984d238090efe0cc001e93897c
     profiles: ["tools"]
     user: "33:33"
     environment:

@@ -4,7 +4,7 @@ name: zcash-prestashop-e2e
 
 services:
   db:
-    image: mysql:26.10@sha256:9092489f49fb59c4ba6c1425c6a59f71f864f24bf4339a5a26b718adc7a8b343
+    image: mysql:26.10@sha256:fc2e8fbc84d4faa389a761fa6033df1b4a40b21b4dc50b69eb5c2a8b0ac8adc3
     environment:
       MYSQL_DATABASE: prestashop
       MYSQL_USER: prestashop
@@ -17,7 +17,7 @@ services:
       retries: 40
 
   prestashop:
-    image: prestashop/prestashop:9.2.1-apache@sha256:ad8ce05927bb28f5fb4da08a278dea43e10a1fed032e666baa27214303cfc8c9
+    image: prestashop/prestashop:9.2.2-apache@sha256:23fc0b5271eda52606b07d4de7f67b49dfc277696acbbb7c8585ce7934bbd185
     depends_on:
       db:
         condition: service_healthy
